@@ -1,10 +1,14 @@
-const { Sequelize } = require('sequelize')
+const { Sequelize } = require('sequelize');
 require('dotenv').config();
+
+const dbPassword = process.env.DB_PASSWORD && process.env.DB_PASSWORD.trim() !== '' 
+    ? process.env.DB_PASSWORD 
+    : undefined;
 
 const sequelize = new Sequelize(
     process.env.DB_NAME,
     process.env.DB_USER,
-    process.env.DB_PASSWORD || '',
+    dbPassword,
     {
         host: process.env.DB_HOST,
         port: process.env.DB_PORT,
@@ -16,10 +20,10 @@ const sequelize = new Sequelize(
 const testConnection = async () => {
     try {
         await sequelize.authenticate();
-        console.log(' + Connection has been established successfully.');
+        console.log('✅ Database connection established successfully.');
     } catch (error) {
-        console.error(' - Unable to connect to the database:', error);
+        console.error('❌ Unable to connect to the database:', error);
     }
 };
 
-module.exports = {sequelize, testConnection};
+module.exports = { sequelize, testConnection };
